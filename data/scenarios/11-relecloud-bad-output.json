@@ -1,0 +1,23 @@
+{
+  "name": "11-relecloud-bad-output",
+  "description": "The Intake agent returns prose instead of JSON twice. The case stops for a person rather than guessing.",
+  "case": {
+    "requester": "sam.taylor@contoso.com",
+    "request_text": "Relecloud for event streaming services.",
+    "documents": []
+  },
+  "simulate": {
+    "intake": "Sure! Relecloud looks like a great supplier for streaming. Let me know if you need anything else."
+  },
+  "expect": {
+    "stage": "NEEDS_HUMAN",
+    "tier": null,
+    "approvers": null,
+    "decisions": [],
+    "evidence_needed": null,
+    "flags_include": [
+      "agent_output_invalid:intake"
+    ],
+    "draft_status": null
+  }
+}

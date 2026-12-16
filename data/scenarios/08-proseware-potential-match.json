@@ -1,0 +1,34 @@
+{
+  "name": "08-proseware-potential-match",
+  "description": "A similar name appears on the sanctions list in another jurisdiction. Not a match, not clear: Compliance must decide.",
+  "case": {
+    "requester": "taylor.kim@contoso.com",
+    "request_text": "Proseware for a six-week data platform review, about $90,000. They'll see internal architecture documents.",
+    "documents": []
+  },
+  "simulate": {
+    "intake": {
+      "supplier_name": "Proseware",
+      "category": "technology",
+      "annual_spend_aud": 90000,
+      "data_access": "internal",
+      "offshore_data": false,
+      "critical_service": false,
+      "business_justification": "Six-week data platform review.",
+      "missing_information": []
+    }
+  },
+  "expect": {
+    "stage": "DECISION_REQUIRED",
+    "tier": "low",
+    "approvers": [
+      "category_manager"
+    ],
+    "decisions": [
+      "sanctions_review"
+    ],
+    "evidence_needed": [],
+    "flags_include": [],
+    "draft_status": null
+  }
+}

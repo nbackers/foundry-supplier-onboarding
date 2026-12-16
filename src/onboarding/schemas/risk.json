@@ -1,0 +1,34 @@
+{
+  "title": "RiskAssessment",
+  "description": "The Risk analyst's reading of the evidence against Contoso policy. Each finding cites the policy clause it relies on.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["findings", "recommended_tier", "rationale"],
+  "properties": {
+    "findings": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["check", "status", "evidence", "citation"],
+        "properties": {
+          "check": { "type": "string", "enum": ["register", "sanctions", "insurance", "ethical_sourcing", "information_security", "privacy", "financial", "operational_resilience"] },
+          "status": { "type": "string", "enum": ["met", "not_met", "unknown"] },
+          "evidence": { "type": "string", "maxLength": 600 },
+          "citation": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "required": ["policy_id", "clause"],
+            "properties": {
+              "policy_id": { "type": "string", "maxLength": 20 },
+              "clause": { "type": "string", "maxLength": 20 }
+            }
+          }
+        }
+      }
+    },
+    "recommended_tier": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+    "rationale": { "type": "string", "maxLength": 1200 }
+  }
+}

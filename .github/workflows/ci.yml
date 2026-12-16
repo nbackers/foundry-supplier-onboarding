@@ -1,0 +1,67 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests and offline evaluation gate
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    env:
+      PYTHONPATH: src:.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit tests (core has no dependencies)
+        run: python -m unittest discover -s tests -v
+      - name: Offline evaluation gate (every threshold is 100%)
+        run: python evals/run_evals.py
+
+  contract:
+    name: SDK contract and lint
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: src:.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the pinned SDKs
+        run: pip install ".[foundry,mcp,dev]"
+      - name: Lint
+        run: ruff check .
+      - name: Tests including SDK and MCP contract tests
+        run: python -m unittest discover -s tests -v
+      - name: Build every agent definition with the real SDK classes
+        run: FOUNDRY_MODEL_DEPLOYMENT=ci-model python -m onboarding provision --dry-run > /dev/null
+
+  infra:
+    name: Bicep build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and lint Bicep
+        run: az bicep build --file infra/main.bicep --stdout > /dev/null
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

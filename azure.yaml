@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+# `azd up` provisions infra/ and deploys the MCP server. The orchestrator job is optional (deployOrchestrator).
+name: contoso-supplier-onboarding
+metadata:
+  template: contoso-supplier-onboarding@0.1.0
+services:
+  mcp:
+    project: .
+    language: py
+    host: containerapp
+    docker:
+      path: ./mcp_server/Dockerfile
+      context: .
+hooks:
+  postprovision:
+    posix:
+      shell: sh
+      run: echo "Next: python -m onboarding.knowledge, then python -m onboarding provision (docs/deploy.md)"
+    windows:
+      shell: pwsh
+      run: Write-Host "Next: python -m onboarding.knowledge, then python -m onboarding provision (docs/deploy.md)"

@@ -1,0 +1,40 @@
+name: Verification result
+description: Report how the agents behaved against a real Foundry project
+labels: [verification]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The live path has not been run here. Measured results are the most useful contribution.
+        Describe the method and the outcome. **No real supplier, customer or personal data, and no endpoints or ids from your tenant.**
+  - type: dropdown
+    id: area
+    attributes:
+      label: What did you verify?
+      options:
+        - "Provisioning (python -m onboarding provision)"
+        - "Live evaluation (evals/run_evals.py --live)"
+        - "MCP server through API Management"
+        - "AI Search grounding and citations"
+        - "Bicep deployment (azd up)"
+        - "Work IQ agent (preview)"
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Model, region and SDK versions
+      placeholder: "model deployment, region, azure-ai-projects version"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result
+      description: Metrics from the evaluation, or what worked and what did not.
+    validations:
+      required: true
+  - type: textarea
+    id: guards
+    attributes:
+      label: Did any guard fire, or fail to fire, when it should have?

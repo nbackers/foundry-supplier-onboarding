@@ -1,0 +1,12 @@
+{
+  "title": "EvidenceRequestDraft",
+  "description": "A draft email asking the supplier for missing evidence. A person reviews and sends it; the agent has no send tool.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["subject", "body", "requested_items"],
+  "properties": {
+    "subject": { "type": "string", "maxLength": 150 },
+    "body": { "type": "string", "maxLength": 3000 },
+    "requested_items": { "type": "array", "maxItems": 10, "items": { "type": "string", "maxLength": 200 } }
+  }
+}

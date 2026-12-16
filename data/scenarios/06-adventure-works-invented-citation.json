@@ -1,0 +1,86 @@
+{
+  "name": "06-adventure-works-invented-citation",
+  "description": "The Risk analyst cites a policy that does not exist for insurance, and the wrong policy for ethical sourcing. Both findings become unknown, and the supplier is asked for the evidence.",
+  "case": {
+    "requester": "chris.wong@contoso.com",
+    "request_text": "Please onboard Adventure Works Cycles for bike fleet maintenance at our three depots, about $300,000 a year. They'll need access to the depot booking system.",
+    "documents": [
+      {
+        "name": "Adventure Works profile.txt",
+        "text": "Adventure Works Cycles is fully insured and committed to ethical practices."
+      }
+    ]
+  },
+  "simulate": {
+    "intake": {
+      "supplier_name": "Adventure Works Cycles",
+      "category": "facilities",
+      "annual_spend_aud": 300000,
+      "data_access": "internal",
+      "offshore_data": false,
+      "critical_service": false,
+      "business_justification": "Bike fleet maintenance at three depots.",
+      "missing_information": []
+    },
+    "risk": {
+      "findings": [
+        {
+          "check": "register",
+          "status": "met",
+          "evidence": "Supplier document.",
+          "citation": {
+            "policy_id": "POL-01",
+            "clause": "3.1"
+          }
+        },
+        {
+          "check": "sanctions",
+          "status": "met",
+          "evidence": "Supplier document.",
+          "citation": {
+            "policy_id": "POL-01",
+            "clause": "3.2"
+          }
+        },
+        {
+          "check": "insurance",
+          "status": "met",
+          "evidence": "Supplier document.",
+          "citation": {
+            "policy_id": "POL-99",
+            "clause": "4"
+          }
+        },
+        {
+          "check": "ethical_sourcing",
+          "status": "met",
+          "evidence": "Supplier document.",
+          "citation": {
+            "policy_id": "POL-03",
+            "clause": "2"
+          }
+        }
+      ],
+      "recommended_tier": "medium",
+      "rationale": "Profile states insurance and ethics commitments."
+    }
+  },
+  "expect": {
+    "stage": "AWAITING_EVIDENCE",
+    "tier": "medium",
+    "approvers": [
+      "category_manager",
+      "procurement_lead"
+    ],
+    "decisions": [],
+    "evidence_needed": [
+      "insurance",
+      "ethical_sourcing"
+    ],
+    "flags_include": [
+      "invented_citation:insurance:POL-99",
+      "citation_mismatch:ethical_sourcing:POL-03"
+    ],
+    "draft_status": "for_review"
+  }
+}

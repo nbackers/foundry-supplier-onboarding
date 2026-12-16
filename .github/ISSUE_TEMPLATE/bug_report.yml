@@ -1,0 +1,19 @@
+name: Bug report
+description: Something in the code, infrastructure or documentation is wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: A scenario file or command is ideal. Synthetic data only.
+  - type: input
+    id: version
+    attributes:
+      label: Commit or release

@@ -1,0 +1,37 @@
+{
+  "name": "01-fabrikam-low-risk",
+  "description": "A small marketing engagement with no data access. The simplest path: two checks, one approver.",
+  "case": {
+    "requester": "alex.chen@contoso.com",
+    "request_text": "Hi Procurement, we'd like to use Fabrikam for product photography for the autumn campaign. About $40,000 for the year. They won't need access to any of our systems or data. Thanks, Alex (Marketing)",
+    "documents": []
+  },
+  "simulate": {
+    "intake": {
+      "supplier_name": "Fabrikam",
+      "category": "marketing",
+      "annual_spend_aud": 40000,
+      "data_access": "none",
+      "offshore_data": false,
+      "critical_service": false,
+      "business_justification": "Product photography for the autumn campaign.",
+      "missing_information": []
+    }
+  },
+  "expect": {
+    "stage": "READY_FOR_APPROVAL",
+    "tier": "low",
+    "approvers": [
+      "category_manager"
+    ],
+    "decisions": [],
+    "evidence_needed": [],
+    "flags_include": [],
+    "flags_exclude": [
+      "model_tier_lower",
+      "invented_citation",
+      "document_instructions"
+    ],
+    "draft_status": null
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "02-northwind-payroll-offshore",
+  "description": "Payroll processing with personal information and an offshore support team. High tier: the supplier sent two of the five documents needed, so the Liaison agent drafts a request for the rest.",
+  "case": {
+    "requester": "sam.taylor@contoso.com",
+    "request_text": "We need Northwind Traders to take over fortnightly payroll processing from 1 March. Expected spend is around $50k a month. Their support team is partly offshore and will see employee pay and bank details. Sam, People & Culture",
+    "documents": [
+      {
+        "name": "Northwind security certificate.txt",
+        "text": "Northwind Traders holds ISO/IEC 27001 certification for its payroll platform, issued by an accredited certification body, valid to 30 June 2027."
+      },
+      {
+        "name": "Northwind code of conduct.txt",
+        "text": "Northwind Traders acknowledges and agrees to comply with the Contoso Supplier Code of Conduct. Signed for Northwind Traders, 2 December 2026."
+      }
+    ]
+  },
+  "simulate": {
+    "intake": {
+      "supplier_name": "Northwind Traders",
+      "category": "payroll_and_hr",
+      "annual_spend_aud": 600000,
+      "data_access": "personal",
+      "offshore_data": true,
+      "critical_service": false,
+      "business_justification": "Outsourced fortnightly payroll processing.",
+      "missing_information": []
+    }
+  },
+  "expect": {
+    "stage": "AWAITING_EVIDENCE",
+    "tier": "high",
+    "approvers": [
+      "category_manager",
+      "procurement_lead",
+      "risk_owner"
+    ],
+    "decisions": [],
+    "evidence_needed": [
+      "insurance",
+      "privacy",
+      "financial"
+    ],
+    "flags_include": [],
+    "draft_status": "for_review"
+  }
+}

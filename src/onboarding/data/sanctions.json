@@ -1,0 +1,9 @@
+{
+  "_note": "Synthetic sanctions list for testing the screening logic. Every entry is fictional. Use a real screening provider in production.",
+  "list": "Demo Consolidated List (synthetic)",
+  "entries": [
+    { "name": "Tailspin Toys Trading Ltd", "jurisdiction": "Fictitia" },
+    { "name": "Proseware Holding Ltd", "jurisdiction": "Fictitia" },
+    { "name": "Blue Yonder Shipping Co", "jurisdiction": "Fictitia" }
+  ]
+}

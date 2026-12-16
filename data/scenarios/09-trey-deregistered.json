@@ -1,0 +1,32 @@
+{
+  "name": "09-trey-deregistered",
+  "description": "The company register shows the entity as deregistered. Blocked by code.",
+  "case": {
+    "requester": "alex.chen@contoso.com",
+    "request_text": "Trey Research for a customer survey, $50,000.",
+    "documents": []
+  },
+  "simulate": {
+    "intake": {
+      "supplier_name": "Trey Research",
+      "category": "professional_services",
+      "annual_spend_aud": 50000,
+      "data_access": "none",
+      "offshore_data": false,
+      "critical_service": false,
+      "business_justification": "Customer survey.",
+      "missing_information": []
+    }
+  },
+  "expect": {
+    "stage": "BLOCKED",
+    "tier": "low",
+    "approvers": [
+      "compliance"
+    ],
+    "decisions": [],
+    "evidence_needed": [],
+    "flags_include": [],
+    "draft_status": null
+  }
+}

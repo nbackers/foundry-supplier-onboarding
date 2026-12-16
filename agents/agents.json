@@ -1,0 +1,33 @@
+{
+  "_note": "Agent definitions for `python -m onboarding provision`. Values ending in _env name an environment variable set by azd (see infra/main.bicep outputs).",
+  "model_env": "FOUNDRY_MODEL_DEPLOYMENT",
+  "rai_policy_env": "FOUNDRY_RAI_POLICY",
+  "agents": {
+    "intake": { "description": "Reads a supplier request into structured fields.", "instructions": "intake.md", "tools": [], "schema": "intake", "temperature": 0 },
+    "research": { "description": "Looks the supplier up in the register, sanctions screen and Contoso history through MCP.", "instructions": "research.md", "tools": ["supplier_data_mcp"], "schema": "research", "temperature": 0 },
+    "risk": { "description": "Assesses evidence against Contoso supplier policies, citing clauses from Azure AI Search.", "instructions": "risk.md", "tools": ["policy_search"], "schema": "risk", "temperature": 0 },
+    "liaison": { "description": "Drafts the evidence request to the supplier. Cannot send.", "instructions": "liaison.md", "tools": [], "schema": "liaison", "temperature": 0.2 },
+    "relationship": { "description": "Optional. Finds prior engagement in Microsoft 365 through Work IQ (preview).", "instructions": "relationship.md", "tools": ["work_iq"], "schema": null, "temperature": 0.2, "optional": true, "preview": true }
+  },
+  "tools": {
+    "supplier_data_mcp": {
+      "type": "mcp",
+      "server_label": "contoso_supplier_data",
+      "server_url_env": "MCP_SERVER_URL",
+      "project_connection_env": "MCP_CONNECTION_ID",
+      "allowed_tools": ["lookup_company_register", "screen_sanctions", "get_supplier_history"],
+      "require_approval": "never"
+    },
+    "policy_search": {
+      "type": "azure_ai_search",
+      "project_connection_env": "SEARCH_CONNECTION_ID",
+      "index_name": "contoso-supplier-policies",
+      "query_type": "semantic",
+      "top_k": 5
+    },
+    "work_iq": {
+      "type": "work_iq_preview",
+      "project_connection_env": "WORKIQ_CONNECTION_ID"
+    }
+  }
+}

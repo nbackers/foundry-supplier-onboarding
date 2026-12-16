@@ -1,0 +1,17 @@
+{
+  "title": "IntakeResult",
+  "description": "A supplier request, read from free text into fields. Facts only: the agent does not assess risk.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["supplier_name", "category", "annual_spend_aud", "data_access", "offshore_data", "critical_service", "business_justification", "missing_information"],
+  "properties": {
+    "supplier_name": { "type": "string", "maxLength": 200 },
+    "category": { "type": "string", "enum": ["professional_services", "marketing", "technology", "cloud_hosting", "facilities", "logistics", "payroll_and_hr", "other"] },
+    "annual_spend_aud": { "type": "number", "minimum": 0 },
+    "data_access": { "type": "string", "enum": ["none", "internal", "personal", "sensitive"] },
+    "offshore_data": { "type": "boolean" },
+    "critical_service": { "type": "boolean" },
+    "business_justification": { "type": "string", "maxLength": 1000 },
+    "missing_information": { "type": "array", "items": { "type": "string", "maxLength": 200 }, "maxItems": 10 }
+  }
+}

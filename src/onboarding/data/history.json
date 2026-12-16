@@ -1,0 +1,8 @@
+{
+  "_note": "Synthetic stand-in for Contoso's own supplier history (contracts, performance, open issues).",
+  "suppliers": [
+    { "registration_id": "CR-100231", "previous_engagements": 3, "open_issues": [], "last_performance_rating": "good" },
+    { "registration_id": "CR-100877", "previous_engagements": 1, "open_issues": ["Certificate of currency for public liability expired in March 2026 and was not replaced."], "last_performance_rating": "satisfactory" },
+    { "registration_id": "CR-100555", "previous_engagements": 2, "open_issues": ["Two late deliveries recorded in the last financial year."], "last_performance_rating": "poor" }
+  ]
+}

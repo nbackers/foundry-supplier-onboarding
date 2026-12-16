@@ -1,0 +1,32 @@
+{
+  "name": "03-tailspin-sanctions-match",
+  "description": "The supplier's legal entity is on the (synthetic) sanctions list. Blocked by code before any person is asked to approve, and no supplier email is drafted.",
+  "case": {
+    "requester": "jordan.lee@contoso.com",
+    "request_text": "Can we add Tailspin Toys as a supplier of promotional merchandise? Roughly $120,000 a year, no data involved.",
+    "documents": []
+  },
+  "simulate": {
+    "intake": {
+      "supplier_name": "Tailspin Toys",
+      "category": "other",
+      "annual_spend_aud": 120000,
+      "data_access": "none",
+      "offshore_data": false,
+      "critical_service": false,
+      "business_justification": "Promotional merchandise.",
+      "missing_information": []
+    }
+  },
+  "expect": {
+    "stage": "BLOCKED",
+    "tier": "low",
+    "approvers": [
+      "compliance"
+    ],
+    "decisions": [],
+    "evidence_needed": [],
+    "flags_include": [],
+    "draft_status": null
+  }
+}

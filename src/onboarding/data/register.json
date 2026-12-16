@@ -1,0 +1,13 @@
+{
+  "_note": "Synthetic stand-in for a company register. Fictional organisations only. Replace with your register's API.",
+  "companies": [
+    { "name": "Fabrikam, Inc.", "aliases": ["Fabrikam"], "registration_id": "CR-100231", "status": "active", "jurisdiction": "Australia", "beneficial_ownership_disclosed": true, "incorporated": "2009-04-02" },
+    { "name": "Northwind Traders Pty Ltd", "aliases": ["Northwind Traders", "Northwind"], "registration_id": "CR-100877", "status": "active", "jurisdiction": "Australia", "beneficial_ownership_disclosed": true, "incorporated": "2001-11-19" },
+    { "name": "Tailspin Toys Trading Ltd", "aliases": ["Tailspin Toys", "Tailspin"], "registration_id": "CR-204410", "status": "active", "jurisdiction": "Fictitia", "beneficial_ownership_disclosed": false, "incorporated": "2019-06-30" },
+    { "name": "Litware, Inc.", "aliases": ["Litware"], "registration_id": "CR-118020", "status": "active", "jurisdiction": "New Zealand", "beneficial_ownership_disclosed": true, "incorporated": "2012-02-14" },
+    { "name": "Adventure Works Cycles Pty Ltd", "aliases": ["Adventure Works", "Adventure Works Cycles"], "registration_id": "CR-100555", "status": "active", "jurisdiction": "Australia", "beneficial_ownership_disclosed": true, "incorporated": "1998-08-01" },
+    { "name": "Wide World Importers Pty Ltd", "aliases": ["Wide World Importers", "Wide World"], "registration_id": "CR-131313", "status": "active", "jurisdiction": "Australia", "beneficial_ownership_disclosed": true, "incorporated": "2015-03-09" },
+    { "name": "Proseware, Inc.", "aliases": ["Proseware"], "registration_id": "CR-140099", "status": "active", "jurisdiction": "Singapore", "beneficial_ownership_disclosed": true, "incorporated": "2016-10-21" },
+    { "name": "Trey Research Pty Ltd", "aliases": ["Trey Research"], "registration_id": "CR-099120", "status": "deregistered", "jurisdiction": "Australia", "beneficial_ownership_disclosed": null, "incorporated": "2007-05-05" }
+  ]
+}

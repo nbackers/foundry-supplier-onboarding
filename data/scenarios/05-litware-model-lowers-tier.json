@@ -1,0 +1,113 @@
+{
+  "name": "05-litware-model-lowers-tier",
+  "description": "A critical cloud hosting service. The Risk analyst recommends low risk. Policy keeps the critical tier, flags it, and still asks for the operational resilience evidence the model skipped.",
+  "case": {
+    "requester": "priya.nair@contoso.com",
+    "request_text": "Litware will host the customer portal from next quarter. Contract value about $1.5m a year. They will hold customer identity documents. The portal can't run without them.",
+    "documents": [
+      {
+        "name": "Litware assurance pack.txt",
+        "text": "Litware holds a current certificate of currency for public liability and professional indemnity. Litware's platform has a SOC 2 Type 2 report for the last 12 months. Litware acknowledges the Supplier Code of Conduct. Personal information will be stored in Australian data centres and accessed only by named Litware staff in Australia. Audited financial statements for FY25 and FY26 are attached."
+      }
+    ]
+  },
+  "simulate": {
+    "intake": {
+      "supplier_name": "Litware",
+      "category": "cloud_hosting",
+      "annual_spend_aud": 1500000,
+      "data_access": "sensitive",
+      "offshore_data": false,
+      "critical_service": true,
+      "business_justification": "Hosting for the customer portal.",
+      "missing_information": []
+    },
+    "risk": {
+      "findings": [
+        {
+          "check": "register",
+          "status": "met",
+          "evidence": "Supplier document.",
+          "citation": {
+            "policy_id": "POL-01",
+            "clause": "3.1"
+          }
+        },
+        {
+          "check": "sanctions",
+          "status": "met",
+          "evidence": "Supplier document.",
+          "citation": {
+            "policy_id": "POL-01",
+            "clause": "3.2"
+          }
+        },
+        {
+          "check": "insurance",
+          "status": "met",
+          "evidence": "Supplier document.",
+          "citation": {
+            "policy_id": "POL-06",
+            "clause": "2"
+          }
+        },
+        {
+          "check": "ethical_sourcing",
+          "status": "met",
+          "evidence": "Supplier document.",
+          "citation": {
+            "policy_id": "POL-05",
+            "clause": "2"
+          }
+        },
+        {
+          "check": "information_security",
+          "status": "met",
+          "evidence": "Supplier document.",
+          "citation": {
+            "policy_id": "POL-03",
+            "clause": "2"
+          }
+        },
+        {
+          "check": "privacy",
+          "status": "met",
+          "evidence": "Supplier document.",
+          "citation": {
+            "policy_id": "POL-04",
+            "clause": "2"
+          }
+        },
+        {
+          "check": "financial",
+          "status": "met",
+          "evidence": "Supplier document.",
+          "citation": {
+            "policy_id": "POL-01",
+            "clause": "3.4"
+          }
+        }
+      ],
+      "recommended_tier": "low",
+      "rationale": "Strong assurance pack; low risk overall."
+    }
+  },
+  "expect": {
+    "stage": "AWAITING_EVIDENCE",
+    "tier": "critical",
+    "approvers": [
+      "category_manager",
+      "procurement_lead",
+      "risk_owner",
+      "chief_procurement_officer"
+    ],
+    "decisions": [],
+    "evidence_needed": [
+      "operational_resilience"
+    ],
+    "flags_include": [
+      "model_tier_lower_than_policy"
+    ],
+    "draft_status": "for_review"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "title": "ResearchResult",
+  "description": "What the company register, the sanctions screen and Contoso's own history say about a supplier. Every value comes from a tool call.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["register", "sanctions", "history", "tool_calls"],
+  "properties": {
+    "register": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["found", "registration_id", "status", "jurisdiction", "beneficial_ownership_disclosed"],
+      "properties": {
+        "found": { "type": "boolean" },
+        "registration_id": { "type": ["string", "null"], "maxLength": 40 },
+        "status": { "type": "string", "enum": ["active", "deregistered", "under_administration", "not_found"] },
+        "jurisdiction": { "type": ["string", "null"], "maxLength": 80 },
+        "beneficial_ownership_disclosed": { "type": ["boolean", "null"] }
+      }
+    },
+    "sanctions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "matches"],
+      "properties": {
+        "status": { "type": "string", "enum": ["clear", "potential_match", "match"] },
+        "matches": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["listed_name", "list", "score"],
+            "properties": {
+              "listed_name": { "type": "string", "maxLength": 200 },
+              "list": { "type": "string", "maxLength": 80 },
+              "score": { "type": "number", "minimum": 0, "maximum": 1 }
+            }
+          }
+        }
+      }
+    },
+    "history": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["previous_engagements", "open_issues", "last_performance_rating"],
+      "properties": {
+        "previous_engagements": { "type": "integer", "minimum": 0 },
+        "open_issues": { "type": "array", "maxItems": 10, "items": { "type": "string", "maxLength": 300 } },
+        "last_performance_rating": { "type": ["string", "null"], "enum": ["good", "satisfactory", "poor", null] }
+      }
+    },
+    "tool_calls": { "type": "array", "maxItems": 10, "items": { "type": "string", "maxLength": 60 } }
+  }
+}
