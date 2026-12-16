@@ -111,7 +111,7 @@ sequenceDiagram
     W->>F: Research (supplier name only)
     F->>T: lookup, screen, history
     F-->>W: Research result
-    W->>G: Compare with the facts; facts win
+    W->>G: Compare with the facts, facts win
     W->>F: Risk analyst (request, research, tier, required checks, fenced documents)
     F->>S: Retrieve policy clauses
     F-->>W: Findings with citations
