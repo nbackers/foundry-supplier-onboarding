@@ -13,7 +13,7 @@ dependencies = []
 
 [project.optional-dependencies]
 # The core (policy engine, guards, workflow, offline runner) has no dependencies. Each integration is opt-in.
-foundry = ["azure-ai-projects==2.12.0", "azure-identity>=1.19"]
+foundry = ["azure-ai-projects==2.12.1", "azure-identity>=1.19"]
 cosmos = ["azure-cosmos>=4.9", "azure-identity>=1.19"]
 search = ["azure-search-documents>=11.5", "azure-identity>=1.19"]
 telemetry = ["azure-monitor-opentelemetry>=1.6"]
